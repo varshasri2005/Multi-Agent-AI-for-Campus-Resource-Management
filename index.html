@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMind AI - Ultimate Multi-Agent Campus Command Center</title>
+    <meta name="description" content="Futuristic AI-powered Multi-Agent Campus Management Platform for universities.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Application Logic -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Main Application Container -->
+    <div class="app-container">
+        
+        <!-- Collapsible Left Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>CampusMind</h1>
+                    <span class="logo-sub">Multi-Agent System</span>
+                </div>
+            </div>
+
+            <!-- Role Selector & Quick Actions -->
+            <div class="sidebar-meta">
+                <div class="role-selector-wrap">
+                    <label for="role-select" class="sidebar-label">Active Role Node</label>
+                    <select id="role-select" class="select-sm width-full">
+                        <option value="admin">Super Admin</option>
+                        <option value="hod">HOD (CSE Dept)</option>
+                        <option value="faculty">Faculty Member</option>
+                        <option value="student">Student Node</option>
+                    </select>
+                </div>
+                <!-- Demo Mode Glowing Trigger -->
+                <button class="btn btn-accent btn-md width-full glow-button" id="btn-hackathon-demo" title="Trigger a live simulated agent collaboration workflow">
+                    <span class="pulse-dot warning-pulse"></span>
+                    <span>Launch Demo Mode</span>
+                </button>
+            </div>
+
+            <!-- Accordion Style Sidebar Navigation -->
+            <nav class="sidebar-nav scroll-y">
+                <!-- Group 1: Command & Network -->
+                <div class="nav-group">
+                    <div class="nav-group-title">Command & Network</div>
+                    <ul>
+                        <li>
+                            <button class="nav-btn active" data-view="dashboard" id="nav-dashboard">
+                                <span class="icon">📊</span>
+                                <span class="label">Admin Dashboard</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="network" id="nav-network">
+                                <span class="icon">🕸️</span>
+                                <span class="label">AI Agent Network</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="agents" id="nav-agents">
+                                <span class="icon">👥</span>
+                                <span class="label">AI Agent Control</span>
+                                <span class="badge badge-accent">12</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Group 2: Academic Operations -->
+                <div class="nav-group">
+                    <div class="nav-group-title">Academic Operations</div>
+                    <ul>
+                        <li>
+                            <button class="nav-btn" data-view="timetable" id="nav-timetable">
+                                <span class="icon">📅</span>
+                                <span class="label">Smart Timetable</span>
+                                <span class="badge badge-warning" id="timetable-alert-badge">!</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="conflicts" id="nav-conflicts">
+                                <span class="icon">⚠️</span>
+                                <span class="label">Conflict Resolver</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="faculty" id="nav-faculty">
+                                <span class="icon">👨‍🏫</span>
+                                <span class="label">Faculty Workload</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="exam" id="nav-exam">
+                                <span class="icon">📝</span>
+                                <span class="label">Exam Management</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Group 3: Infrastructure & Resources -->
+                <div class="nav-group">
+                    <div class="nav-group-title">Assets & Infrastructure</div>
+                    <ul>
+                        <li>
+                            <button class="nav-btn" data-view="resources" id="nav-resources">
+                                <span class="icon">🏢</span>
+                                <span class="label">Resource Grid</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="maintenance" id="nav-maintenance">
+                                <span class="icon">🛠️</span>
+                                <span class="label">AI Maintenance</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="digital-twin" id="nav-digital-twin">
+                                <span class="icon">🗺️</span>
+                                <span class="label">Campus Digital Twin</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="energy" id="nav-energy">
+                                <span class="icon">⚡</span>
+                                <span class="label">Energy Optimizer</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="transport" id="nav-transport">
+                                <span class="icon">🚌</span>
+                                <span class="label">Smart Transport</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Group 4: Campus Services -->
+                <div class="nav-group">
+                    <div class="nav-group-title">Services & Administration</div>
+                    <ul>
+                        <li>
+                            <button class="nav-btn" data-view="chat" id="nav-chat">
+                                <span class="icon">💬</span>
+                                <span class="label">AI Assistant (RAG)</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="explainability" id="nav-explainability">
+                                <span class="icon">🧠</span>
+                                <span class="label">AI Explainability</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="student-hub" id="nav-student-hub">
+                                <span class="icon">🎓</span>
+                                <span class="label">Student Portal</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="events" id="nav-events">
+                                <span class="icon">🏆</span>
+                                <span class="label">Event Resource Planner</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="notifications" id="nav-notifications">
+                                <span class="icon">🔔</span>
+                                <span class="label">Alerts & Logs</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="reports" id="nav-reports">
+                                <span class="icon">📰</span>
+                                <span class="label">Reports Center</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="architecture" id="nav-architecture">
+                                <span class="icon">🖥️</span>
+                                <span class="label">System Architecture</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-view="admin" id="nav-admin">
+                                <span class="icon">⚙️</span>
+                                <span class="label">Admin Panel</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sleek Compact Simulation & Status Footer -->
+            <div class="sidebar-control-footer">
+                <div class="sim-status-pill">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text" id="sim-status-text">Engine Active</span>
+                </div>
+                <div class="sim-compact-btns">
+                    <button class="btn-icon-subtle" id="btn-toggle-sim" title="Pause / Resume Engine">
+                        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none" id="pause-play-icon"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                        <span id="btn-sim-text" style="font-size:0.7rem; font-weight:600;">Pause</span>
+                    </button>
+                    <button class="btn-icon-subtle warning-subtle" id="btn-trigger-conflict" title="Inject Test Conflict">
+                        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span style="font-size:0.7rem; font-weight:600;">Conflict</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            
+            <!-- Top Navbar -->
+            <header class="top-nav">
+                <div class="view-title">
+                    <h2 id="current-view-name">Admin Dashboard</h2>
+                    <p class="view-subtitle" id="current-view-desc">CampusMind central management cluster</p>
+                </div>
+                <div class="top-nav-actions">
+                    <button class="btn btn-secondary btn-sm" id="btn-top-toggle-logs" title="Show / Hide Collaborative Logs">
+                        <span>📋</span> <span>Toggle Logs</span>
+                    </button>
+                    <div class="system-time">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span id="time-display">09:00:00 AM</span>
+                    </div>
+                    <div class="notification-center">
+                        <button class="icon-btn" id="notif-btn" title="System Notifications">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            <span class="notif-dot active" id="notif-indicator"></span>
+                        </button>
+                        <div class="notif-dropdown" id="notif-dropdown">
+                            <div class="dropdown-header">
+                                <h3>Notifications</h3>
+                                <button class="clear-btn" id="clear-notif">Clear All</button>
+                            </div>
+                            <ul class="notif-list" id="notif-list">
+                                <!-- Notifications generated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">AD</div>
+                        <div class="user-info">
+                            <span class="user-name">Admin Node</span>
+                            <span class="user-role" id="active-role-display">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-canvas">
+
+                <!-- 1. ADMIN DASHBOARD VIEW -->
+                <section class="view-section active" id="view-dashboard">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon class-bg">🏫</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Classroom Occupancy</span>
+                                <span class="stat-val" id="stat-rooms">38/45</span>
+                                <div class="stat-progress-bar">
+                                    <div class="progress-fill" id="progress-rooms" style="width: 84.4%"></div>
+                                </div>
+                                <span class="stat-sub text-success">84.4% Utilization</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon lab-bg">🧪</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Lab Availability</span>
+                                <span class="stat-val" id="stat-labs">9/12</span>
+                                <div class="stat-progress-bar">
+                                    <div class="progress-fill" id="progress-labs" style="width: 75%"></div>
+                                </div>
+                                <span class="stat-sub text-accent">75.0% Active</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon faculty-bg">👥</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Active Faculty</span>
+                                <span class="stat-val" id="stat-faculty">88/96</span>
+                                <div class="stat-progress-bar">
+                                    <div class="progress-fill" id="progress-faculty" style="width: 91.6%"></div>
+                                </div>
+                                <span class="stat-sub text-success">91.6% Scheduled</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card animate-pulse-slow border-warning-glow" id="stat-conflict-card">
+                            <div class="stat-icon maintenance-bg">🛠️</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Pending Maintenance</span>
+                                <span class="stat-val" id="stat-maintenance">3 Requests</span>
+                                <div class="stat-progress-bar">
+                                    <div class="progress-fill fill-warning" id="progress-maintenance" style="width: 30%"></div>
+                                </div>
+                                <span class="stat-sub text-warning" id="maintenance-stat-sub">1 High Priority</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid Layout -->
+                    <div class="dash-grid">
+                        <div class="card glass-card span-2">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Campus Resource Utilization</h3>
+                                    <p>Hourly efficiency index monitored by Predictive Analytics Agent</p>
+                                </div>
+                            </div>
+                            <div class="card-body chart-container-large">
+                                <canvas id="utilizationChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card border-glow-attention flex-column">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Active Conflict Status</h3>
+                                    <p>Live schedule collision report</p>
+                                </div>
+                                <span class="pulse-dot warning-pulse" id="conflict-dot"></span>
+                            </div>
+                            <div class="card-body flex-grow flex-column justify-center align-center text-center padding-tb" id="conflict-panel-dashboard">
+                                <!-- JS Controlled conflict card -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lower Overview Cards -->
+                    <div class="dash-grid margin-t-lg">
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Collaborative Operations</h3>
+                                    <p>Recent micro-decisions by active agent cluster</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-items" id="dash-agent-operations">
+                                    <!-- Dynamic list items -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Campus Eco-Efficiency</h3>
+                                    <p>HVAC and lighting automation metrics</p>
+                                </div>
+                                <span class="badge badge-success">Eco Mode Active</span>
+                            </div>
+                            <div class="card-body flex-column">
+                                <div class="metrics-row margin-b-md">
+                                    <div class="metric-col">
+                                        <span class="metric-val text-success">22.4 kWh</span>
+                                        <span class="metric-lbl">Avg Power Saved</span>
+                                    </div>
+                                    <div class="metric-col">
+                                        <span class="metric-val text-accent">18 Rooms</span>
+                                        <span class="metric-lbl">Auto-Powerdown</span>
+                                    </div>
+                                </div>
+                                <div class="chart-container-small">
+                                    <canvas id="energyChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. AI AGENT NETWORK VIEW -->
+                <section class="view-section" id="view-network">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Live Agent Communication Diagram</h3>
+                            <p>Visual map of autonomous agent-to-agent negotiations, data lookups, and orchestration steps.</p>
+                        </div>
+                    </div>
+                    <div class="network-dashboard-layout">
+                        <div class="card glass-card flex-column network-svg-card">
+                            <div class="network-svg-wrap">
+                                <svg id="agent-network-svg" viewBox="0 0 800 480" width="100%" height="100%">
+                                    <g id="network-links"></g>
+                                    <g id="network-nodes"></g>
+                                </svg>
+                            </div>
+                            <div class="network-pipeline-log text-center" id="network-pipeline-log">
+                                <span class="font-mono text-accent">Awaiting Pipeline Trigger... Click "Launch Demo Mode" to view live orchestration flow.</span>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column" id="agent-telemetry-inspector">
+                            <div class="card-header border-b" id="agent-telemetry-header" style="min-height: 68px; display: flex; align-items: center; padding: 12px 18px;">
+                                <div class="header-text width-full" id="telemetry-header-content">
+                                    <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Agent Sockets Inspector</h3>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted);">Select node on map to inspect live metrics</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column scroll-y padding-md" id="agent-telemetry-body" style="overflow-y: auto;">
+                                <span class="text-secondary font-sm text-center margin-auto">No active node. Click any agent node on the map to establish socket telemetry channel.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. AI AGENTS CONTROL CENTER -->
+                <section class="view-section" id="view-agents">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Cooperative Multi-Agent Cluster</h3>
+                            <p>Direct communication controls. Watch agents collaborate, monitor individual stats, and configure settings.</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-secondary btn-sm" id="btn-sync-agents">Force Resync</button>
+                        </div>
+                    </div>
+                    <div class="agents-grid" id="agents-cards-container">
+                        <!-- Agent Cards generated by JS -->
+                    </div>
+                </section>
+
+                <!-- 4. SMART TIMETABLE VIEW -->
+                <section class="view-section" id="view-timetable">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Optimized Course Schedule</h3>
+                            <p>Automated timetable layout with live conflict resolving and preference allocation checks.</p>
+                        </div>
+                        <div class="section-actions">
+                            <div class="flex-row gap-sm align-center">
+                                <label for="filter-dept" class="font-sm text-secondary">Dept:</label>
+                                <select id="filter-dept" class="select-sm">
+                                    <option value="cse">CSE (Computer Science)</option>
+                                    <option value="ece">ECE (Electronics)</option>
+                                    <option value="me">ME (Mechanical)</option>
+                                </select>
+                                <button class="btn btn-accent btn-sm glow-button" id="btn-optimize-timetable">Resolve Timetable Clash</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timetable-layout-grid">
+                        <div class="card glass-card flex-grow overflow-x">
+                            <div class="card-body no-padding">
+                                <table class="timetable-table" id="timetable-element">
+                                    <thead>
+                                        <tr>
+                                            <th>Time Slot</th>
+                                            <th>Monday</th>
+                                            <th>Tuesday</th>
+                                            <th>Wednesday</th>
+                                            <th>Thursday</th>
+                                            <th>Friday</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="timetable-body">
+                                        <!-- Timetable cells generated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations & Optimization Panel -->
+                        <div class="timetable-sidebar">
+                            <div class="card glass-card flex-column fill-height">
+                                <div class="card-header border-b">
+                                    <div class="header-text">
+                                        <h3>Optimization Engine</h3>
+                                        <p>Insights by Scheduling & Conflict Agents</p>
+                                    </div>
+                                </div>
+                                <div class="card-body flex-grow flex-column justify-between gap-md" id="optimizer-panel-body">
+                                    <!-- Dynamic content here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. CONFLICT RESOLVER VIEW -->
+                <section class="view-section" id="view-conflicts">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Campus Conflict Center</h3>
+                            <p>System clashes, capacity mismatches, and automated resolution alternatives.</p>
+                        </div>
+                    </div>
+                    <div class="conflicts-dashboard-grid">
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Clashes Detected Queue</h3>
+                                    <p>Live resource and scheduler conflict flags</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow" id="conflicts-queue-container">
+                                <!-- Clashes List -->
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column border-glow-attention" id="conflict-analyzer-board">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Explainable Resolution Step</h3>
+                                    <p>Explainable AI steps to resolve collision</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column justify-between" id="conflict-details-container">
+                                <!-- Conflict resolution details -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. FACULTY WORKLOAD VIEW -->
+                <section class="view-section" id="view-faculty">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Faculty Workload Optimizer</h3>
+                            <p>Monitoring instructor availability, weekly teaching hours, and automated load balancing.</p>
+                        </div>
+                    </div>
+                    <div class="faculty-layout-grid">
+                        <div class="card glass-card flex-column span-2">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Teaching Workload Allocation</h3>
+                                    <p>Current weekly hours per faculty member vs. capacity limits</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow" id="faculty-list-container">
+                                <!-- JS Populated List -->
+                            </div>
+                        </div>
+
+                        <div class="flex-column gap-lg">
+                            <div class="card glass-card flex-column border-warning-glow">
+                                <div class="card-header">
+                                    <div class="header-text">
+                                        <h3>AI Load Balancing Alert</h3>
+                                        <p>Faculty Workload Agent recommendation</p>
+                                    </div>
+                                    <span class="pulse-dot warning-pulse"></span>
+                                </div>
+                                <div class="card-body" id="faculty-recommendation-panel">
+                                    <!-- Workload recommendation alerts -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. EXAM MANAGEMENT VIEW -->
+                <section class="view-section" id="view-exam">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Intelligent Exam Planner</h3>
+                            <p>Seat map coordinates, automated exam schedules, and invigilator assignment matrices.</p>
+                        </div>
+                    </div>
+                    <div class="exam-grid-layout">
+                        <!-- Seat map visualizer -->
+                        <div class="card glass-card span-2 flex-column">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Exam Seat Allocation Map</h3>
+                                    <p>Select seats to view allocated student credentials or invigilator nodes</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow">
+                                <div class="seating-map-container" id="exam-seating-grid">
+                                    <!-- Desks generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side controls -->
+                        <div class="flex-column gap-lg">
+                            <div class="card glass-card">
+                                <div class="card-header">
+                                    <div class="header-text">
+                                        <h3>Exam Statistics</h3>
+                                        <p>General examination session parameters</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="metrics-row margin-b-md">
+                                        <div class="metric-col">
+                                            <span class="metric-val text-accent">140</span>
+                                            <span class="metric-lbl">Total Candidates</span>
+                                        </div>
+                                        <div class="metric-col">
+                                            <span class="metric-val text-success">8 Halls</span>
+                                            <span class="metric-lbl">Rooms Synced</span>
+                                        </div>
+                                    </div>
+                                    <ul class="list-items font-sm">
+                                        <li class="list-item">
+                                            <span><strong>Invigilation Agent:</strong> 12 proctors assigned, 0 conflict alerts.</span>
+                                        </li>
+                                        <li class="list-item">
+                                            <span><strong>Seat optimization:</strong> Completed. 1.5m social distance constraints applied.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. RESOURCE ALLOCATION VIEW -->
+                <section class="view-section" id="view-resources">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Campus Asset Monitor</h3>
+                            <p>Live status of lecture halls, specialized laboratories, and predictive scheduling allocation.</p>
+                        </div>
+                        <div class="section-actions">
+                            <div class="btn-group" id="resource-filter-group">
+                                <button class="btn btn-secondary btn-sm active" data-filter="all">All Rooms</button>
+                                <button class="btn btn-secondary btn-sm" data-filter="classrooms">Classrooms</button>
+                                <button class="btn btn-secondary btn-sm" data-filter="labs">Laboratories</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resources-grid-layout">
+                        <!-- Grid of room assets -->
+                        <div class="card glass-card span-2 flex-column">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Physical Asset Grid</h3>
+                                    <p>Click on rooms to view schedules or search assets</p>
+                                </div>
+                                <div class="search-wrap">
+                                    <input type="text" class="input-sm" placeholder="Search Room ID..." id="resource-search-input">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="room-grid" id="room-assets-grid">
+                                    <!-- Rooms Grid -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Predictive Diagnostic lists -->
+                        <div class="flex-column gap-lg">
+                            <div class="card glass-card flex-column">
+                                <div class="card-header">
+                                    <div class="header-text">
+                                        <h3>Asset Failure Forecasting</h3>
+                                        <p>Predictive analysis by Maintenance Agent</p>
+                                    </div>
+                                    <span class="pulse-dot warning-pulse"></span>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="predictive-maintenance-list" id="maintenance-predictions">
+                                        <!-- Maintenance warnings -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. AI MAINTENANCE MANAGEMENT VIEW -->
+                <section class="view-section" id="view-maintenance">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>AI Maintenance Ticket Dispatcher</h3>
+                            <p>Log campus maintenance reports. AI categorizes, assigns priority, and delegates tickets automatically.</p>
+                        </div>
+                    </div>
+                    <div class="maintenance-view-grid">
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Dispatch Ticket</h3>
+                                    <p>File classroom or lab hardware reports</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column gap-md">
+                                <div class="form-group flex-column">
+                                    <label class="font-sm text-secondary margin-b-md" for="maint-room-id">Asset Location / Room ID</label>
+                                    <input type="text" id="maint-room-id" class="input-sm" placeholder="e.g. C-102, Lab-02">
+                                </div>
+                                <div class="form-group flex-column">
+                                    <label class="font-sm text-secondary margin-b-md" for="maint-desc">Problem Description</label>
+                                    <textarea id="maint-desc" class="input-sm" rows="3" placeholder="Describe the projector wear, electrical fault, AC filter wear, etc..."></textarea>
+                                </div>
+                                <button class="btn btn-accent btn-md margin-t-md" id="btn-submit-maint">Dispatch AI Ticket</button>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Active Maintenance Dispatches</h3>
+                                    <p>Live priority assignments managed by Maintenance Agent</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow" style="max-height:350px; overflow-y:auto;">
+                                <ul class="list-items" id="maintenance-dispatches-list">
+                                    <!-- Dynamic items -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. CAMPUS DIGITAL TWIN VIEW -->
+                <section class="view-section" id="view-digital-twin">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Campus Digital Twin Dashboard</h3>
+                            <p>Click buildings to isolate telemetry indicators, active alerts, occupancy status, and energy metrics.</p>
+                        </div>
+                    </div>
+                    <div class="digital-twin-grid">
+                        <div class="card glass-card twin-canvas flex-column justify-center align-center">
+                            <!-- Stlyized Campus Twin Vector Map -->
+                            <div class="twin-buildings-grid" id="twin-buildings-container">
+                                <!-- Interactive building block nodes generated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column" id="twin-telemetry-panel">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Telemetry Monitor</h3>
+                                    <p>Click building node on map to load sensor outputs</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column justify-center align-center text-center padding-tb" id="twin-telemetry-body">
+                                <span class="text-secondary font-sm">No building node active. Click a campus building to load live telemetry.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. ENERGY OPTIMIZER VIEW -->
+                <section class="view-section" id="view-energy">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Smart Energy Optimizer</h3>
+                            <p>Monitor real-time consumption grids and automated HVAC/lighting shutdown tickets.</p>
+                        </div>
+                    </div>
+                    <div class="energy-dashboard-grid">
+                        <div class="card glass-card span-2 flex-column">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Combined Power Consumption</h3>
+                                    <p>Real-time university energy index (kWh)</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow chart-container-large">
+                                <canvas id="energyUtilizationChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column border-warning-glow">
+                            <div class="card-header">
+                                <div class="header-text">
+                                    <h3>Energy Savings Recommendations</h3>
+                                    <p>Optimizations suggested by Energy Agent</p>
+                                </div>
+                                <span class="badge badge-success">Smart Mode</span>
+                            </div>
+                            <div class="card-body flex-grow flex-column justify-between font-sm" id="energy-proposals-container">
+                                <!-- JS Loaded recommendations -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 12. SMART TRANSPORT VIEW -->
+                <section class="view-section" id="view-transport">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Campus Transport Management</h3>
+                            <p>Real-time vehicle telemetry, driver scheduling, and peak demand predictions.</p>
+                        </div>
+                    </div>
+                    <div class="transport-dashboard-grid">
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Optimized Routes & Buses</h3>
+                                    <p>Real-time vehicle status and occupancy rates</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow" style="max-height: 350px; overflow-y: auto;" id="transport-list-container">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Peak Transportation Load</h3>
+                                    <p>Estimated campus transit usage forecast</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow chart-container-large">
+                                <canvas id="transportLoadChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 13. AI CAMPUS ASSISTANT (RAG) VIEW -->
+                <section class="view-section" id="view-chat">
+                    <div class="chat-layout">
+                        <div class="card glass-card chat-main-container flex-column">
+                            <div class="chat-header">
+                                <div class="chat-header-avatar">💬</div>
+                                <div class="chat-header-info">
+                                    <h3>CampusMind Direct Q&A API</h3>
+                                    <p>Student Assistant Agent is online. Type questions to lookup vectors or scheduling logs.</p>
+                                </div>
+                                <span class="badge badge-success">Online</span>
+                            </div>
+
+                            <!-- Chat Messages Canvas -->
+                            <div class="chat-messages-area" id="chat-messages-canvas">
+                                <div class="message system-msg">
+                                    <div class="msg-bubble">
+                                        <p><strong>System Initialization Complete.</strong> You are now connected to the <strong>CampusMind AI Multi-Agent Cluster</strong>.</p>
+                                        <p>Ask me details about availability, recent scheduler decisions, maintenance alerts, or query specific rooms.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Clickable Query Suggestion Chips -->
+                            <div class="chat-chips-area">
+                                <span class="chip" data-query="Which classrooms are available at 2 PM?">Available Classrooms at 2 PM</span>
+                                <span class="chip" data-query="Find a free computer lab tomorrow.">Find free lab tomorrow</span>
+                                <span class="chip" data-query="Why is Room 204 unavailable?">Why is Room 204 unavailable?</span>
+                                <span class="chip" data-query="What is the active scheduling conflict?">Show active schedule conflict</span>
+                                <span class="chip" data-query="Optimize today's faculty workload.">Optimize faculty workload</span>
+                            </div>
+
+                            <!-- Chat Input Box -->
+                            <div class="chat-input-row">
+                                <input type="text" class="chat-input-field" placeholder="Ask CampusMind AI anything..." id="chat-user-input">
+                                <button class="btn btn-accent btn-md" id="chat-send-btn">
+                                    <span>Query</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Agent Knowledge Index -->
+                        <div class="chat-knowledge-sidebar flex-column gap-lg">
+                            <div class="card glass-card">
+                                <div class="card-header border-b">
+                                    <div class="header-text">
+                                        <h3>Knowledge Base Integrations</h3>
+                                        <p>Vector databases & RAG sources loaded</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="knowledge-source-list">
+                                        <div class="source-item">
+                                            <div class="source-icon">📂</div>
+                                            <div class="source-detail">
+                                                <span class="source-name">2026 Academic Timetable PDF</span>
+                                                <span class="source-meta">1,402 Vectors • Synchronized</span>
+                                            </div>
+                                        </div>
+                                        <div class="source-item">
+                                            <div class="source-icon">📂</div>
+                                            <div class="source-detail">
+                                                <span class="source-name">HVAC & Lab Equipment Manuals</span>
+                                                <span class="source-meta">8,421 Vectors • Synchronized</span>
+                                            </div>
+                                        </div>
+                                        <div class="source-item">
+                                            <div class="source-icon">📂</div>
+                                            <div class="source-detail">
+                                                <span class="source-name">Faculty Schedules Database</span>
+                                                <span class="source-meta">SQL Agent Connected</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 14. AI DECISION EXPLAINABILITY VIEW -->
+                <section class="view-section" id="view-explainability">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Explainable AI (XAI) System Dashboard</h3>
+                            <p>Tracing parameters, heuristics, and agent rules applied during automated scheduling decisions.</p>
+                        </div>
+                    </div>
+                    <div class="explainability-dashboard-grid">
+                        <div class="card glass-card flex-column span-2">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Decision Decision Log</h3>
+                                    <p>Historical audit trace of automated resource allocation choices</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow" style="max-height: 400px; overflow-y: auto;" id="xai-decisions-list">
+                                <!-- Dynamic List -->
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Parameters & Constraints Applied</h3>
+                                    <p>Weight criteria used by agents</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow font-sm">
+                                <ul class="list-items">
+                                    <li class="list-item">
+                                        <span><strong>Distance Minimization:</strong> 35% weight (reduces inter-building walks).</span>
+                                    </li>
+                                    <li class="list-item">
+                                        <span><strong>Capacity Matching:</strong> 40% weight (aligns seat ratios to class size).</span>
+                                    </li>
+                                    <li class="list-item">
+                                        <span><strong>Energy Efficiency:</strong> 25% weight (groups classes in same block).</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 15. STUDENT PORTAL VIEW -->
+                <section class="view-section" id="view-student-hub">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Student Services Hub & Telemetry Node</h3>
+                            <p>Live lookup tools for course room maps, real-time study pod reservations, student directory, and instant maintenance dispatch.</p>
+                        </div>
+                    </div>
+                    <div class="student-hub-layout">
+                        <!-- Card 1: My Courses & Desk Finder -->
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Course & Desk Lookup</h3>
+                                    <p>Find classroom, assigned desk, and professor</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-column gap-sm">
+                                <div class="flex-row gap-xs">
+                                    <input type="text" id="std-search-course" class="input-sm flex-grow" placeholder="Search Course (e.g. CS-101, CS-301)">
+                                    <button class="btn btn-primary btn-sm" id="btn-std-search-course">Search</button>
+                                </div>
+                                <div id="std-course-search-result" class="margin-t-xs">
+                                    <ul class="list-items font-sm">
+                                        <li class="list-item">
+                                            <span><strong>CS-101 (Intro to CS):</strong> Mon 09:00 AM • Room C-101 • Desk #04 (Prof. Alan Turing)</span>
+                                        </li>
+                                        <li class="list-item">
+                                            <span><strong>CS-301 (Databases):</strong> Mon 10:30 AM • Room C-102 • Desk #12 (Prof. Sarah Jenkins)</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Interactive Study Pod Reservation -->
+                        <div class="card glass-card flex-column border-glow-attention">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Book Instant Study Pod</h3>
+                                    <p>AI Agent reserves quiet study space in real-time</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-column gap-sm">
+                                <div class="pod-status-item flex-row justify-between align-center font-sm padding-xs border-b">
+                                    <span><strong>Central Library Pods:</strong></span>
+                                    <span class="text-success font-mono font-weight-700" id="pod-count-lib">14/20 Free</span>
+                                </div>
+                                <div class="pod-status-item flex-row justify-between align-center font-sm padding-xs border-b">
+                                    <span><strong>CS Lab 02 Workstations:</strong></span>
+                                    <span class="text-accent font-mono font-weight-700" id="pod-count-lab">5/12 Free</span>
+                                </div>
+                                <div class="flex-row gap-xs margin-t-xs">
+                                    <select id="std-pod-select" class="select-sm flex-grow">
+                                        <option value="Library Pod A-4">Central Library - Quiet Pod A-4</option>
+                                        <option value="CS Lab Workstation 08">CS Lab 02 - Workstation #08</option>
+                                        <option value="Student Lounge Pod C">Student Lounge - Silent Pod C</option>
+                                    </select>
+                                    <button class="btn btn-accent btn-sm" id="btn-std-book-pod">Reserve Pod</button>
+                                </div>
+                                <div id="std-pod-booking-confirmation" class="margin-t-xs" style="display:none;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Active Student Directory -->
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Enrolled Student Directory</h3>
+                                    <p>Click student node to open live telemetry modal</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow">
+                                <ul class="list-items" id="student-directory-list" style="max-height: 220px; overflow-y: auto;">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Report Classroom Maintenance Issue -->
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Report Classroom Issue</h3>
+                                    <p>AI will process & dispatch to Maintenance Agent</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column gap-sm">
+                                <input type="text" id="std-room-input" class="input-sm" placeholder="Enter Room ID (e.g. C-102)">
+                                <input type="text" id="std-problem-input" class="input-sm" placeholder="e.g. Projector bulb warning light is red">
+                                <button class="btn btn-secondary btn-sm margin-t-sm" id="btn-std-report">Dispatch Complaint</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 16. EVENT & RESOURCE PLANNER VIEW -->
+                <section class="view-section" id="view-events">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Event & Seminar Resource Planner</h3>
+                            <p>Input event capacity and equipment needs. AI agents automatically book rooms and assign coordinators.</p>
+                        </div>
+                    </div>
+                    <div class="events-planner-grid">
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Generate AI Event Plan</h3>
+                                    <p>Enter details of the upcoming campus event</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column gap-md">
+                                <div class="form-group flex-column">
+                                    <label class="font-sm text-secondary margin-b-md" for="event-title">Event Title</label>
+                                    <input type="text" id="event-title" class="input-sm" placeholder="e.g. Hackathon, CS Seminar">
+                                </div>
+                                <div class="form-group flex-column">
+                                    <label class="font-sm text-secondary margin-b-md" for="event-capacity">Attendance Limit</label>
+                                    <select id="event-capacity" class="select-sm">
+                                        <option value="50">Under 50 attendees</option>
+                                        <option value="150">50 - 200 attendees</option>
+                                        <option value="500">200 - 500 attendees (Major Event)</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-accent btn-md margin-t-md" id="btn-plan-event">Create AI Plan</button>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column border-glow-attention" id="events-plan-output">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>AI Generated Event Allocation Plan</h3>
+                                    <p>Assigned assets and coordinator parameters</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column justify-center align-center text-center padding-tb" id="event-plan-result">
+                                <span class="text-secondary font-sm">No active event generated. Enter parameters and click "Create AI Plan".</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 17. ALERTS & LOGS VIEW -->
+                <section class="view-section" id="view-notifications">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Real-time Alerts Cluster</h3>
+                            <p>Monitor priority notification logs generated across classrooms, labs, and driver nodes.</p>
+                        </div>
+                    </div>
+                    <div class="card glass-card fill-height flex-column">
+                        <div class="card-header border-b">
+                            <div class="header-text">
+                                <h3>Notifications Feed</h3>
+                                <p>Priority levels: Critical, High, Medium, Low</p>
+                            </div>
+                        </div>
+                        <div class="card-body flex-grow" style="max-height: 400px; overflow-y: auto;">
+                            <ul class="list-items" id="alerts-full-feed">
+                                <!-- Dynamic notifications -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 18. REPORTS CENTER VIEW -->
+                <section class="view-section" id="view-reports">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Academic Reports Cluster</h3>
+                            <p>Generate summaries of resource utilization indices, faculty workload balances, and system logs.</p>
+                        </div>
+                    </div>
+                    <div class="card glass-card fill-height flex-column">
+                        <div class="card-header border-b">
+                            <div class="header-text">
+                                <h3>Download Data Index</h3>
+                                <p>Export schedules and maintenance diagnostic records</p>
+                            </div>
+                        </div>
+                        <div class="card-body flex-grow flex-column justify-center align-center text-center gap-md">
+                            <h4 class="text-accent font-mono">EXPORT MODULE READY</h4>
+                            <p class="text-secondary font-sm">Compile and download campus resource management parameters into multiple file formats.</p>
+                            <div class="flex-row gap-md justify-center">
+                                <button class="btn btn-accent btn-md" onclick="alert('Compiling PDF Report...')">Export to PDF</button>
+                                <button class="btn btn-secondary btn-md" onclick="alert('Generating Excel sheet...')">Export to Excel</button>
+                                <button class="btn btn-secondary btn-md" onclick="alert('Exporting CSV records...')">Export to CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 19. ADMIN PANEL VIEW -->
+                <section class="view-section" id="view-admin">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Platform Administration Panel</h3>
+                            <p>Manage role authorizations, configure security parameters, and toggle active agent networks.</p>
+                        </div>
+                    </div>
+                    <div class="admin-panel-grid">
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Role Based Access Settings</h3>
+                                    <p>Configure dashboard permissions by user groups</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow font-sm">
+                                <ul class="list-items">
+                                    <li class="list-item">
+                                        <span>Administrators: Full Access (All 20 screens)</span>
+                                    </li>
+                                    <li class="list-item">
+                                        <span>HODs: Timetable optimization and workload approvals</span>
+                                    </li>
+                                    <li class="list-item">
+                                        <span>Students: Read-only schedules, maintenance complaint submissions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Agent Permissions Index</h3>
+                                    <p>Toggle agent authorization for autonomous actions</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow" id="admin-agent-toggles">
+                                <!-- Dynamic check toggles -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+ 
+                <!-- 20. FULL-STACK ARCHITECTURE BLUEPRINT -->
+                <section class="view-section" id="view-architecture">
+                    <div class="section-desc-row">
+                        <div class="desc-text">
+                            <h3>Full-Stack System Architecture</h3>
+                            <p>Interactive blueprint showing the integration of LLMs, Multi-Agent graphs, Constraint Schedulers, and ML classifiers.</p>
+                        </div>
+                    </div>
+                    <div class="architecture-layout-grid">
+                        <!-- Layers Column -->
+                        <div class="card glass-card span-2 flex-column">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Technology Stack Blueprint</h3>
+                                    <p>Click layers to load architecture specs and API flows</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="arch-blueprint-grid">
+                                    <div class="arch-layer-card" data-layer="frontend">
+                                        <span class="layer-badge">Tier 1</span>
+                                        <h4>Interactive Frontend</h4>
+                                        <p class="font-sm text-secondary">Next.js • React • Chart.js • CSS Glassmorphism</p>
+                                    </div>
+                                    <div class="arch-layer-card" data-layer="backend">
+                                        <span class="layer-badge">Tier 2</span>
+                                        <h4>FastAPI Core Server</h4>
+                                        <p class="font-sm text-secondary">Python • REST API endpoints • Pydantic schemas</p>
+                                    </div>
+                                    <div class="arch-layer-card" data-layer="agents">
+                                        <span class="layer-badge">Tier 3</span>
+                                        <h4>Multi-Agent Orchestration</h4>
+                                        <p class="font-sm text-secondary">LangGraph • LangChain • State Graph loops</p>
+                                    </div>
+                                    <div class="arch-layer-card" data-layer="scheduling">
+                                        <span class="layer-badge">Tier 4</span>
+                                        <h4>Constraint Scheduling Engine</h4>
+                                        <p class="font-sm text-secondary">Google OR-Tools • Integer Programming CP-SAT</p>
+                                    </div>
+                                    <div class="arch-layer-card" data-layer="ml">
+                                        <span class="layer-badge">Tier 5</span>
+                                        <h4>Predictive ML Analytics</h4>
+                                        <p class="font-sm text-secondary">Scikit-learn • XGBoost • Demand Regressors</p>
+                                    </div>
+                                    <div class="arch-layer-card" data-layer="database">
+                                        <span class="layer-badge">Tier 6</span>
+                                        <h4>Persistent Storage & Vector DB</h4>
+                                        <p class="font-sm text-secondary">PostgreSQL • Redis • ChromaDB / FAISS RAG</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailing Column -->
+                        <div class="card glass-card flex-column" id="arch-details-panel">
+                            <div class="card-header border-b">
+                                <div class="header-text">
+                                    <h3>Layer Telemetry Specs</h3>
+                                    <p>Select a layer block to inspect stack parameters</p>
+                                </div>
+                            </div>
+                            <div class="card-body flex-grow flex-column justify-center align-center text-center padding-tb" id="arch-details-body">
+                                <span class="text-secondary font-sm">No layer node selected. Click a layer on the stack diagram to display integration details.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Real-time AI Activity Feed -->
+        <aside class="activity-sidebar" id="activity-sidebar">
+            <div class="sidebar-header border-b flex-row justify-between align-center">
+                <div class="flex-row align-center gap-sm">
+                    <div class="header-icon pulse-dot-active">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <div>
+                        <h2>Collaborative Logs</h2>
+                        <p class="sidebar-sub">Multi-agent socket connection</p>
+                    </div>
+                </div>
+                <button class="btn-icon-subtle warning-subtle" id="btn-toggle-activity-sidebar" title="Hide/Remove Collaborative Logs" style="width:26px; height:26px; min-width:26px; padding:0;">✕</button>
+            </div>
+            
+            <!-- Live Feed Contents -->
+            <div class="activity-feed-container">
+                <div class="activity-feed" id="live-activity-feed">
+                    <!-- Dynamic Log items -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer-stat border-t">
+                <span class="stat-lbl">Negotiations Resolved</span>
+                <span class="stat-val text-success" id="resolved-negotiation-count">14</span>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Hackathon Demo Mode Modal Dialog -->
+    <div class="demo-modal-backdrop" id="demo-modal">
+        <div class="demo-modal-card glass-card">
+            <div class="demo-modal-header border-b">
+                <div class="flex-row align-center gap-md">
+                    <span class="pulse-dot warning-pulse"></span>
+                    <h3>Hackathon Demo Mode - Active Scenario</h3>
+                </div>
+                <button class="modal-close-btn" id="btn-close-demo">✕</button>
+            </div>
+            <div class="demo-modal-body">
+                <!-- Visual Pipeline Nodes -->
+                <div class="demo-pipeline-map">
+                    <div class="pipeline-node active" id="node-pipe-1">
+                        <span class="node-num">1</span>
+                        <span class="node-lbl">Request</span>
+                    </div>
+                    <div class="pipeline-connector" id="conn-pipe-1"></div>
+                    <div class="pipeline-node" id="node-pipe-2">
+                        <span class="node-num">2</span>
+                        <span class="node-lbl">Scan</span>
+                    </div>
+                    <div class="pipeline-connector" id="conn-pipe-2"></div>
+                    <div class="pipeline-node" id="node-pipe-3">
+                        <span class="node-num">3</span>
+                        <span class="node-lbl">Conflict</span>
+                    </div>
+                    <div class="pipeline-connector" id="conn-pipe-3"></div>
+                    <div class="pipeline-node" id="node-pipe-4">
+                        <span class="node-num">4</span>
+                        <span class="node-lbl">Allocation</span>
+                    </div>
+                    <div class="pipeline-connector" id="conn-pipe-4"></div>
+                    <div class="pipeline-node" id="node-pipe-5">
+                        <span class="node-num">5</span>
+                        <span class="node-lbl">Explain AI</span>
+                    </div>
+                    <div class="pipeline-connector" id="conn-pipe-5"></div>
+                    <div class="pipeline-node" id="node-pipe-6">
+                        <span class="node-num">6</span>
+                        <span class="node-lbl">Approval</span>
+                    </div>
+                </div>
+
+                <!-- Scenario Explanation -->
+                <div class="demo-scenario-box">
+                    <h4 id="demo-scenario-step-title">Initializing Demo Scenario</h4>
+                    <p id="demo-scenario-step-desc">Loading parameters...</p>
+                    <div class="demo-agents-active-log font-mono" id="demo-agent-step-logs">
+                        <!-- Step logs -->
+                    </div>
+                </div>
+            </div>
+            <div class="demo-modal-footer border-t">
+                <button class="btn btn-secondary btn-md" id="btn-prev-demo" disabled>Back</button>
+                <button class="btn btn-accent btn-md" id="btn-next-demo">Next Step</button>
+                <button class="btn btn-success btn-md" id="btn-approve-demo" style="display:none;">Approve Allocation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div class="demo-modal-backdrop" id="student-modal">
+        <div class="demo-modal-card glass-card student-modal-card">
+            <div class="demo-modal-header border-b">
+                <div class="flex-row align-center gap-md">
+                    <span class="pulse-dot warning-pulse" id="student-profile-pulse" style="background-color: var(--color-success);"></span>
+                    <h3 id="student-profile-title">Student Profile Telemetry</h3>
+                </div>
+                <button class="modal-close-btn" id="student-modal-close">✕</button>
+            </div>
+            <div class="demo-modal-body student-modal-body">
+                <div class="student-profile-layout">
+                    <!-- Profile Header Details -->
+                    <div class="student-profile-header">
+                        <div class="student-profile-avatar" id="student-profile-avatar">🎓</div>
+                        <div class="student-profile-meta">
+                            <h2 id="student-profile-name">Alex Mercer</h2>
+                            <span class="font-mono text-muted" id="student-profile-id">STD-1011</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Roster / Detail Grid -->
+                    <div class="student-profile-grid">
+                        <div class="profile-stat-box">
+                            <span class="profile-stat-label">Academic Program</span>
+                            <span class="profile-stat-value" id="student-profile-major">Computer Science</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <span class="profile-stat-label">Cumulative GPA</span>
+                            <span class="profile-stat-value text-accent" id="student-profile-gpa">3.92</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <span class="profile-stat-label">Class Attendance</span>
+                            <span class="profile-stat-value text-success" id="student-profile-attendance">98.5%</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <span class="profile-stat-label">Current Grid Location</span>
+                            <span class="profile-stat-value text-success" id="student-profile-location">Room C-101</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <span class="profile-stat-label">Active Node Device</span>
+                            <span class="profile-stat-value font-mono" id="student-profile-device">iPad Node #4</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <span class="profile-stat-label">Transit Node Status</span>
+                            <span class="profile-stat-value" id="student-profile-transit">On Campus</span>
+                        </div>
+                    </div>
+                    
+                    <!-- AI recommendations -->
+                    <div class="student-profile-recommendations margin-t-md">
+                        <h4>Student Assistant Agent Analysis</h4>
+                        <div class="optimization-issue-card margin-t-xs" style="border-color: rgba(138, 112, 144, 0.3); background-color: rgba(138, 112, 144, 0.03);">
+                            <p class="font-sm" id="student-profile-recs" style="color: var(--color-purple); line-height: 1.45;"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-modal-footer border-t">
+                <button class="btn btn-secondary btn-md" id="btn-student-close">Close Profile</button>
+                <button class="btn btn-accent btn-md" id="btn-student-ping">Send Ping Notification</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
